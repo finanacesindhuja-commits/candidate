@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useRouter } from '../router/Router';
+import QRCodeModal from './QRCodeModal';
 
 const NAV_LINKS = [
   { label: 'Home',       to: '/' },
@@ -12,6 +13,7 @@ export default function Navbar() {
   const { path } = useRouter();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [showQR, setShowQR] = useState(false);
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 20);
@@ -55,6 +57,25 @@ export default function Navbar() {
               borderBottom: isActive(to) ? '2px solid #c9a84c' : '2px solid transparent',
             }}>{label}</Link>
           ))}
+          <button
+            onClick={() => setShowQR(true)}
+            style={{
+              display: 'flex', alignItems: 'center', gap: '6px',
+              padding: '8px 14px', borderRadius: '8px',
+              background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(201,168,76,0.35)',
+              color: '#c9a84c', fontWeight: 700, fontSize: '13px', cursor: 'pointer',
+              marginLeft: '8px', transition: 'all 0.2s',
+            }}
+            title="Scan QR Code to Open on Mobile"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            QR
+          </button>
           <Link to="/careers" style={{
             marginLeft: '12px', padding: '10px 22px', borderRadius: '10px',
             background: 'linear-gradient(135deg, #c9a84c, #e8c97a)',
@@ -94,14 +115,31 @@ export default function Navbar() {
               fontSize: '16px',
             }}>{label}</Link>
           ))}
+          <button
+            onClick={() => { setOpen(false); setShowQR(true); }}
+            style={{
+              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
+              width: '100%', marginTop: '8px', padding: '12px 16px', borderRadius: '10px',
+              background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(201,168,76,0.35)',
+              color: '#c9a84c', fontWeight: 700, fontSize: '15px', cursor: 'pointer',
+            }}
+          >
+            📱 Scan / Share QR Code
+          </button>
           <Link to="/careers" onClick={() => setOpen(false)} style={{
-            display: 'block', marginTop: '12px', padding: '14px 16px', borderRadius: '10px',
+            display: 'block', marginTop: '8px', padding: '14px 16px', borderRadius: '10px',
             background: 'linear-gradient(135deg, #c9a84c, #e8c97a)',
             color: '#0a1a4e', fontWeight: 800, fontSize: '16px', textAlign: 'center',
             textDecoration: 'none',
           }}>Apply Now</Link>
         </div>
       )}
+
+      <QRCodeModal
+        isOpen={showQR}
+        onClose={() => setShowQR(false)}
+        url={typeof window !== 'undefined' ? `${window.location.origin}/careers` : ''}
+      />
 
       <style>{`
         @media (max-width: 768px) {

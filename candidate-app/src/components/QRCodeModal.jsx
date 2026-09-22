@@ -92,11 +92,11 @@ const QRCodeModal = ({ isOpen, onClose, url }) => {
                             level="H"
                             includeMargin={true}
                             imageSettings={{
-                                src: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjUwIiBmaWxsPSIjNjM2NmYxIi8+PHRleHQgeD0iNTAiIHk9IjY1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNDUiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCI+U0Y8L3RleHQ+PC9zdmc+",
+                                src: "/logo.png",
                                 x: undefined,
                                 y: undefined,
-                                height: 80,
-                                width: 80,
+                                height: 48,
+                                width: 48,
                                 excavate: true,
                             }}
 
