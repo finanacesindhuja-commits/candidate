@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import QRCodeModal from './QRCodeModal';
 
 /* ── inline styles for animations (no extra CSS file needed) ── */
@@ -183,7 +183,7 @@ const SuccessScreen = ({ name, onReset }) => {
 };
 
 
-const ApplyForm = () => {
+const ApplyForm = ({ preselectedRole = '' }) => {
     const [step, setStep] = useState(1);
     const [submitted, setSubmitted] = useState(false);
     const [submittedName, setSubmittedName] = useState('');
@@ -197,8 +197,14 @@ const ApplyForm = () => {
         area: '',
         degree: '',
         experience: '',
-        role: ''
+        role: preselectedRole || ''
     });
+
+    useEffect(() => {
+        if (preselectedRole) {
+            setFormData(prev => ({ ...prev, role: preselectedRole }));
+        }
+    }, [preselectedRole]);
     const [files, setFiles] = useState({
         image: null,
         cert_10th: null,

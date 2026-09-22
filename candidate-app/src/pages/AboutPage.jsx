@@ -109,6 +109,79 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Leadership Team */}
+      <section style={{ background: '#ffffff', padding: '100px 24px' }}>
+        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+          <div style={{ textAlign: 'center', marginBottom: '64px' }}>
+            <div style={{ color: '#c9a84c', fontWeight: 700, fontSize: '12px', letterSpacing: '3px', textTransform: 'uppercase', marginBottom: '12px' }}>Leadership</div>
+            <h2 style={{ fontSize: '40px', fontWeight: 900, color: '#0a1a4e', marginBottom: '16px' }}>Our Executive Leadership</h2>
+            <p style={{ color: '#6b87b0', fontSize: '16px', maxWidth: '500px', margin: '0 auto' }}>Experienced industry leaders steering Sindhuja Finance toward integrity and sustained impact.</p>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '32px' }}>
+            {[
+              { name: 'Dr. R. Natarajan', title: 'Managing Director & Founder', exp: '25+ Yrs in Retail Banking', bio: 'Pioneered financial inclusion models and spearheaded company growth across South India.' },
+              { name: 'S. Vijayalakshmi', title: 'Chief Operating Officer (COO)', exp: '18+ Yrs in Microfinance', bio: 'Oversees daily branch operations, process automation, and regional expansion.' },
+              { name: 'M. Anandakrishnan', title: 'Head of Credit & Risk', exp: '15+ Yrs in Risk Analysis', bio: 'Ensures prudent underwriting standards while keeping customer approvals speedy.' },
+              { name: 'K. Subhashini', title: 'Head of Human Resources', exp: '12+ Yrs in Talent Dev', bio: 'Championing employee welfare, leadership training, and nationwide recruitment.' },
+            ].map((leader, i) => (
+              <div key={i} style={{
+                background: '#f8faff', borderRadius: '24px', padding: '36px 28px',
+                border: '1px solid rgba(10,26,78,0.07)', textAlign: 'center',
+                boxShadow: '0 4px 20px rgba(10,26,78,0.04)', transition: 'transform 0.3s',
+              }}
+                onMouseOver={e => e.currentTarget.style.transform='translateY(-6px)'}
+                onMouseOut={e => e.currentTarget.style.transform='translateY(0)'}
+              >
+                <div style={{
+                  width: '80px', height: '80px', borderRadius: '50%', margin: '0 auto 20px',
+                  background: 'linear-gradient(135deg, #0a1a4e, #1a3a8f)',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  color: '#c9a84c', fontWeight: 900, fontSize: '28px',
+                  border: '2px solid rgba(201,168,76,0.4)',
+                }}>
+                  {leader.name[0]}
+                </div>
+                <h3 style={{ fontWeight: 800, color: '#0a1a4e', fontSize: '18px', marginBottom: '6px' }}>{leader.name}</h3>
+                <div style={{ color: '#c9a84c', fontWeight: 700, fontSize: '13px', marginBottom: '10px' }}>{leader.title}</div>
+                <div style={{ background: 'rgba(10,26,78,0.06)', borderRadius: '100px', display: 'inline-block', padding: '4px 14px', fontSize: '11px', fontWeight: 700, color: '#0a1a4e', marginBottom: '14px' }}>
+                  {leader.exp}
+                </div>
+                <p style={{ color: '#6b87b0', fontSize: '13px', lineHeight: 1.6 }}>{leader.bio}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Awards & Recognition */}
+      <section style={{ background: '#0a1a4e', padding: '100px 24px' }}>
+        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+          <div style={{ textAlign: 'center', marginBottom: '64px' }}>
+            <div style={{ color: '#c9a84c', fontWeight: 700, fontSize: '12px', letterSpacing: '3px', textTransform: 'uppercase', marginBottom: '12px' }}>Honors</div>
+            <h2 style={{ fontSize: '40px', fontWeight: 900, color: '#ffffff' }}>Awards & Recognition</h2>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '28px' }}>
+            {[
+              { year: '2024', title: 'Excellence in Customer Trust & Governance', by: 'South India Finance Conclave', icon: '🎖️' },
+              { year: '2023', title: 'Fastest Disbursing Microfinance Network', by: 'State Banking & MSME Forum', icon: '⚡' },
+              { year: '2022', title: 'Best Emerging NBFC Partner', by: 'Regional Financial Inclusion Summit', icon: '🏆' },
+            ].map((award, idx) => (
+              <div key={idx} style={{
+                background: 'rgba(143,168,200,0.07)', borderRadius: '20px', padding: '36px',
+                border: '1px solid rgba(201,168,76,0.2)', textAlign: 'center'
+              }}>
+                <div style={{ fontSize: '48px', marginBottom: '16px' }}>{award.icon}</div>
+                <span style={{ background: 'rgba(201,168,76,0.15)', color: '#c9a84c', padding: '4px 12px', borderRadius: '100px', fontSize: '12px', fontWeight: 800 }}>{award.year}</span>
+                <h3 style={{ color: '#ffffff', fontWeight: 800, fontSize: '18px', marginTop: '14px', marginBottom: '8px' }}>{award.title}</h3>
+                <p style={{ color: '#8fa8c8', fontSize: '13px' }}>Presented by: {award.by}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
       <section style={{ background: '#f0f4ff', padding: '80px 24px', textAlign: 'center' }}>
         <h2 style={{ fontSize: '36px', fontWeight: 900, color: '#0a1a4e', marginBottom: '20px' }}>Want to Be Part of Our Story?</h2>
