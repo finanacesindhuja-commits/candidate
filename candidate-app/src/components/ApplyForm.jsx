@@ -256,7 +256,7 @@ const ApplyForm = ({ preselectedRole = '' }) => {
         if (files.cert_degree) data.append('cert_degree', files.cert_degree);
 
         try {
-            const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+            const apiUrl = import.meta.env.VITE_API_URL || 'https://ojhxryeefkzhgwxwgsxj.supabase.co/functions/v1/candidate-api';
             const response = await fetch(`${apiUrl}/apply`, {
                 method: 'POST',
                 body: data,
