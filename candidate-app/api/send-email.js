@@ -23,8 +23,13 @@ export default async function handler(req, res) {
             return res.status(400).json({ error: 'Missing required fields' });
         }
 
-        const emailUser = process.env.EMAIL_USER || 'sindhujafinance7@gmail.com';
-        const emailPass = process.env.EMAIL_PASS || 'fnfvfiicdkpgpkrc';
+        const emailUser = process.env.EMAIL_USER;
+
+        const emailPass = process.env.EMAIL_PASS;
+
+        if (!emailUser || !emailPass) {
+            return res.status(500).json({ error: 'Email service is not configured (missing EMAIL_USER or EMAIL_PASS env vars)' });
+        }
 
         const transporter = nodemailer.createTransport({
             host: 'smtp.gmail.com',
